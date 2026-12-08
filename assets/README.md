@@ -1,0 +1,1 @@
+The native build embeds the four Encode Sans Semi Expanded weights under `fonts/` and the selected Lucide 0.468.0 SVGs under `lucide/`. Their full upstream notices are in those directories. The build and the running app load these assets locally.

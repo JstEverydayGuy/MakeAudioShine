@@ -1,0 +1,5 @@
+/target/
+/dist/
+/Collections/
+/settings.json
+/assets/*.ttf
