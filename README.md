@@ -1,3 +1,5 @@
+![Make Audio Shine — Windows soundboard with global hotkeys and VB-Cable support](assets/banner.png)
+
 # Make Audio Shine 0.5.4
 
 Windows-first soundboard built with Rust, egui/eframe 0.31.1 (OpenGL), and Rodio (CPAL/WASAPI on Windows). The native visual design follows the HTML v0.5 prototype in design/. The source includes Cargo.lock and the embedded visual assets. The original HTML file retains its prototype name.
