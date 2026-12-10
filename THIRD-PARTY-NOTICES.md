@@ -14,4 +14,6 @@ Source: https://github.com/lucide-icons/lucide/tree/0.468.0
 
 ## Rust dependencies
 
-Resolved dependencies are listed in `Cargo.lock` and retain their own licenses. Generate complete notices from the lockfile before public binary distribution, including notices for the bundled egui fallback fonts. This file covers the embedded assets listed above.
+See `DEPENDENCY-LICENSES.txt` for the license notices and source links for the Windows x64 release dependencies, including the bundled egui fallback fonts and NSIS setup runtime.
+
+Symphonia 0.5.5 audio decoder sources are available under the Mozilla Public License 2.0 at https://github.com/pdeljanov/Symphonia/tree/v0.5.5. The release uses the unmodified crates listed in `Cargo.lock`.

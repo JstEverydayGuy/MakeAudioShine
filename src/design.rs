@@ -271,17 +271,17 @@ impl Icon {
 
 pub fn window_icon() -> egui::IconData {
     const SIZE: usize = 64;
-    const MARK: usize = 48;
+    const MARK: usize = 50;
     const INSET: usize = (SIZE - MARK) / 2;
     let p = Palette::new(crate::storage::OCEAN);
     let wave = Icon::Wave.rasterize(MARK as u32);
-    let mut rgba = p.side.to_array().repeat(SIZE * SIZE);
+    let mut rgba = p.bg.to_array().repeat(SIZE * SIZE);
     for (i, pixel) in wave.data().chunks_exact(4).enumerate() {
         let row = i / MARK + INSET;
         let col = i % MARK + INSET;
         let offset = 4 * (row * SIZE + col);
         rgba[offset..offset + 4]
-            .copy_from_slice(&mix(p.side, p.accent, f32::from(pixel[3]) / 255.0).to_array());
+            .copy_from_slice(&mix(p.bg, p.accent, f32::from(pixel[3]) / 255.0).to_array());
     }
     egui::IconData {
         rgba,

@@ -1,12 +1,16 @@
 ![Make Audio Shine — Windows soundboard with global hotkeys and VB-Cable support](assets/banner.png)
 
-# Make Audio Shine 0.5.4
+# Make Audio Shine 0.5.5 Beta
 
-Windows-first soundboard built with Rust, egui/eframe 0.31.1 (OpenGL), and Rodio (CPAL/WASAPI on Windows). The native visual design follows the HTML v0.5 prototype in design/. The source includes Cargo.lock and the embedded visual assets. The original HTML file retains its prototype name.
+## Native setup wizard
+
+Run `./installer/build-native.ps1` from Windows x64 with Rust, the MSVC build tools, and NSIS installed. If NSIS is outside your PATH, pass its absolute path with `-MakeNsis`. The output is `dist/MakeAudioShine-Native-Setup-x64.exe`. The wizard uses DirectX 12 and opens the classic installer if graphics initialization fails. Use `--classic` to open that installer directly, `--software` to request the DirectX software adapter, or `--preview` to try the graphical UI. The wizard checks for VB-Cable when selected and offers the vendor download on the Finish screen when needed.
+
+Windows-first soundboard built with Rust, egui/eframe 0.31.1, and Rodio (CPAL/WASAPI on Windows). The native visual design follows the HTML v0.5 prototype in design/. The source includes Cargo.lock and the embedded visual assets. The original HTML file retains its prototype name.
 
 ## Build on Windows x64
 
-This build targets 64-bit Windows 10 and 11. Use a graphics driver with OpenGL support. Windows 7, 8 and 8.1 require a separate compatibility build and testing. [Rust Windows target requirements](https://doc.rust-lang.org/rustc/platform-support/windows-msvc.html)
+This build targets 64-bit Windows 10 and 11. The soundboard uses DirectX 12 on Windows. Start it with `--software` to use the DirectX software adapter, or `--opengl` to use OpenGL. Windows 7, 8 and 8.1 require a separate compatibility build and testing. [Rust Windows target requirements](https://doc.rust-lang.org/rustc/platform-support/windows-msvc.html)
 Install stable Rust with the MSVC toolchain from https://rustup.rs/ and Visual Studio Build Tools with Desktop development with C++. From a terminal in this directory:
 
 ```powershell
@@ -15,7 +19,7 @@ cargo test
 cargo build --release
 ```
 
-The release executable should be `target/release/make-audio-shine.exe` after a successful build. Run `./build.ps1 -SkipInstaller` in PowerShell to create the portable ZIP; omit the switch if NSIS is installed (https://nsis.sourceforge.io/). The GitHub Actions workflow is configured to compile/test/package on Windows on push to main, pull request, or manual dispatch. Download successful workflow artifacts; these are unsigned development builds. Review dependency licenses and complete the third-party notices before publishing binaries. The installer keeps the existing per-user install path for upgrades. Uninstall preserves library data and settings.
+The release executable is `target/release/make-audio-shine.exe`. Run `./build.ps1 -SkipInstaller` in PowerShell to create the portable ZIP. Omit the switch to also build the classic installer with NSIS installed (https://nsis.sourceforge.io/). The GitHub Actions workflow builds and tests the project on Windows. The installer keeps the existing per-user install path for upgrades. The uninstaller keeps collections and settings by default and offers to remove them.
 
 ## Storage
 Default: `Collections/` next to the executable; configuration in `settings.json` next to executable. If that location is not writable, both use the same LetMemeShine folder under LocalAppData as earlier versions. Settings > General > Choose library folder opens or initializes a library at that path (it does **not** copy or migrate existing collections). Library metadata is in `library.json`; imported files are copied into `audio/`. Move the entire library directory manually with the application closed, then choose its new location. Audio remains local. Deletion removes entries but deliberately retains underlying files (including shared copies) for recovery. No cleanup or backup manager yet. Do not run multiple instances against the same library. If a JSON file cannot be parsed, the app blocks library edits until another folder is selected. Back up files before testing.
@@ -30,6 +34,8 @@ Default: `Collections/` next to the executable; configuration in `settings.json`
 
 
 ## Voice routing on Windows
+
+When uninstalling Make Audio Shine, select **Also uninstall VB-Cable** if you want to open the installed VB-Audio removal utility. Confirm the driver removal in that utility and restart Windows if prompted.
 
 1. Install VB-Cable if needed and restart Windows after the driver installation. VB-Cable is a third-party driver by VB-Audio. It is donationware and the vendor welcomes contributions. [VB-Audio download and support](https://vb-audio.com/Cable/)
 2. On the first launch, the app opens Settings → Audio. Choose your physical microphone under Input device and your speakers or headphones under Monitor output. You can change these settings later.

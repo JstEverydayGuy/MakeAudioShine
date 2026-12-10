@@ -204,6 +204,35 @@ pub fn app_dir() -> PathBuf {
         .and_then(|p| p.parent().map(Path::to_path_buf))
         .unwrap_or_else(|| PathBuf::from("."))
 }
+#[cfg(windows)]
+pub fn remove_installed_data() -> std::io::Result<()> {
+    let executable = std::env::current_exe()?;
+    let folder = executable.parent().ok_or_else(|| {
+        std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "Missing installation folder",
+        )
+    })?;
+    if !folder.join("Uninstall.exe").is_file() {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::NotFound,
+            "Missing Make Audio Shine uninstaller",
+        ));
+    }
+    // Windows remove_dir_all does not traverse directory symlinks or junctions.
+    for result in [
+        fs::remove_dir_all(folder.join("Collections")),
+        fs::remove_file(folder.join("settings.json")),
+    ] {
+        if let Err(error) = result {
+            if error.kind() != std::io::ErrorKind::NotFound {
+                return Err(error);
+            }
+        }
+    }
+    Ok(())
+}
+
 pub fn config_dir() -> PathBuf {
     let dir = app_dir();
     if writable(&dir) {
