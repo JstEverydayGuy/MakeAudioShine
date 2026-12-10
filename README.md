@@ -1,6 +1,7 @@
 ![Make Audio Shine — Windows soundboard with global hotkeys and VB-Cable support](assets/banner.png)
 
 # Make Audio Shine 0.5.5 Beta
+P.s. Yes, it's vibe coded if you wanted to know
 
 ## Native setup wizard
 
